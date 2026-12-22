@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>學員頁草稿</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f0;color:#17231f;font:16px/1.5 "PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+header{position:sticky;top:0;z-index:2;background:#17463a;color:#fff}header div{max-width:1120px;margin:auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:24px;margin:0}h2{font-size:18px;margin:0}button{font:inherit;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #17463a;background:#fff;color:#17463a;cursor:pointer}
+button.p{background:#17463a;color:#fff}main{max-width:1120px;margin:auto;padding:16px;display:grid;gap:16px}
+section{background:#fff;border-radius:12px;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+label{display:block;font-size:14px;color:#50605a}input,select,textarea{font:inherit;font-size:16px;width:100%;min-width:0;min-height:44px;border:1px solid #a9b7b1;border-radius:8px;padding:8px;background:#fff;color:#17231f}
+textarea{display:block;resize:vertical}.s{display:grid;gap:16px}.meta{display:grid;grid-template-columns:1.5fr .8fr 1fr;gap:8px;align-content:start}
+.head{display:none;color:#50605a;font-size:14px}.row{display:grid;gap:8px;padding:10px 0;border-bottom:1px solid #dbe2df}
+.rx{display:grid;grid-template-columns:1fr 78px 12px .8fr 12px .8fr;gap:4px;align-items:center;text-align:center}
+.save{position:sticky;bottom:0;background:#fff;padding:12px 0 0;display:flex;gap:8px}.save .p{flex:1}
+.sub{border-top:1px solid #a9b7b1;margin-top:16px;padding-top:16px}h3{font-size:16px;margin:0 0 12px}.ht{display:flex;justify-content:space-between;align-items:center}details{border-top:1px dashed #a9b7b1}summary{cursor:pointer;min-height:44px;padding:10px 0;color:#17463a}.ass{display:grid;gap:16px}.ph{display:grid;align-content:start;align-items:start;grid-template-columns:repeat(3,1fr);gap:8px}.ph>*{aspect-ratio:3/4;border-radius:8px;min-height:0;padding:4px}.ph div{background:#dbe5e1;display:grid;place-items:center;color:#50605a;font-size:14px}.ph button{border-style:dashed}
+.h{border-top:1px solid #a9b7b1;padding:12px 0;display:grid;gap:8px}.h .m{display:flex;gap:12px;flex-wrap:wrap}.h .l{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.h .l span+span{white-space:nowrap;font-variant-numeric:tabular-nums}.n{color:#50605a}
+@media(min-width:900px){.s{grid-template-columns:150px 1fr 250px}.meta{grid-template-columns:1fr}.head,.row{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}.row{padding:6px 0}.note textarea{height:330px}.save{justify-content:flex-end}.save .p{flex:none;width:200px}.ass{grid-template-columns:360px 1fr}.ass textarea{height:190px}.h{grid-template-columns:150px 1fr 250px;gap:16px}.h .m{display:block}.h .m *{display:block}.h details{grid-column:2/4}}
+</style></head><body>
+<header><div><h1>學員 291</h1><button>切換</button></div></header><main>
+<section><div class="top"><h2>本次上課</h2><button>複製上次課表</button></div><div class="s">
+<div class="meta"><label>日期<input type="date" value="2026-12-31"></label><label>第幾次<input inputmode="numeric" value="25"></label><label>教練<input value="教練 03" readonly></label></div>
+<div><div class="head"><span>動作</span><span>強度 × 次數 × 組數</span></div><div id="rows"></div><button id="add" style="margin-top:12px">增加動作</button></div>
+<label class="note">備註<textarea rows="4">深蹲膝蓋方向穩定，下次可加重。</textarea></label></div><div class="sub"><h3>本次評估表</h3><div class="ass"><div class="ph"><div>照片 1</div><div>照片 2</div><button>上傳照片</button></div><label>文字編輯<textarea rows="5">肩關節活動度右側較小。深蹲時重心偏左。</textarea></label></div></div><div class="save"><button class="p">儲存本次上課</button></div></section>
+<section><h2 style="margin-bottom:12px">過往訓練課表</h2><div id="hist"></div></section></main>
+<script>
+const R=document.getElementById('rows');
+function add(a='',k='',n='',g='',u='kg'){const d=document.createElement('div');d.className='row';d.innerHTML=`<input aria-label="動作" placeholder="選擇動作" value="${a}"><div class="rx"><input aria-label="強度" inputmode="decimal" placeholder="強度" value="${k}"><select aria-label="單位">${['kg','徒手','其他'].map(x=>`<option${x==u?' selected':''}>${x}</option>`).join('')}</select>×<input aria-label="次數" inputmode="numeric" placeholder="次" value="${n}">×<input aria-label="組數" inputmode="numeric" placeholder="組" value="${g}"></div>`;R.append(d)}
+add('槓鈴深蹲',60,10,3);add('臥推',40,8,3);add('伏地挺身','',12,3,'徒手');add();add();add();document.getElementById('add').onclick=()=>add();
+document.getElementById('hist').innerHTML=[['12/28',24,'教練 03','狀況良好。',[['槓鈴深蹲','57.5kg × 10 × 3'],['坐姿划船','35kg × 12 × 3']],'深蹲深度比上次改善，右肩活動度仍較小。'],['12/24',23,'教練 07','右肩緊，減少推的動作。',[['硬舉','70kg × 6 × 4'],['側向走','紅色彈力帶 × 12 × 3']]]].map(h=>`<div class="h"><div class="m"><strong>${h[0]}</strong><span>第 ${h[1]} 次上課</span><span>${h[2]}</span></div><div>${h[4].map(l=>`<div class="l"><span>${l[0]}</span><span>${l[1]}</span></div>`).join('')}</div><div class="n">${h[3]}<div style="margin-top:8px"><button>編輯</button></div></div>${h[5]?`<details${h[1]==24?" open":""}><summary>評估表：2 張照片</summary><div class="ass"><div class="ph"><div>照片 1</div><div>照片 2</div></div><div>${h[5]}</div></div></details>`:""}</div>`).join('');
+</script></body></html>

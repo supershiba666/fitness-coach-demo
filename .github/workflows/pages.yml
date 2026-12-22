@@ -1,0 +1,68 @@
+name: 檢查與發布
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # 程式庫改為公開時，或在 Actions 頁面手動執行時，也會發布。
+  public:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:e2e
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    # 免費方案只有公開的程式庫能使用 GitHub Pages。
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  verify:
+    # 發布後打開線上網站的每一頁，確認沒有 404、圖片和樣式都讀得到。
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # 剛發布時可能要等一下才更新，失敗時重試
+      - run: npm run test:e2e -- pages --retries 3
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}

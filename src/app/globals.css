@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* 顏色取自 docs/reference/學員頁草稿.html */
+@theme {
+  --font-sans: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  --color-brand: #17463a;
+  --color-ink: #17231f;
+  --color-muted: #50605a;
+  --color-line: #a9b7b1;
+  --color-canvas: #eef1f0;
+  --color-notice: #ffe9a8;
+  --color-highlight: #dcebe5;
+  --color-danger: #a3352b;
+  /* 依所在位置的寬度決定三欄或上下排列，不看整個視窗：四人比較的填寫區只有半個畫面寬。
+     唯讀的課表用 @wide，輸入框較佔寬度的填寫區用 @form。 */
+  --container-wide: 45rem;
+  --container-form: 56rem;
+}
+
+@layer base {
+  /* 展示標示的高度，由 demo-banner.tsx 更新成實際高度 */
+  :root {
+    --banner-height: 3.25rem;
+    /* 手機鍵盤蓋住的高度，由 keyboard-inset.tsx 更新 */
+    --keyboard-inset: 0px;
+    /* 手機下方導覽列的高度；電腦的導覽列在左邊 */
+    --nav-height: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --nav-height: 0px;
+    }
+  }
+  /* 跳到某個欄位時，不要被固定在上方的標題列蓋住 */
+  html {
+    scroll-padding-top: 9rem;
+    scroll-padding-bottom: calc(max(var(--nav-height), var(--keyboard-inset)) + 5rem);
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #2f8f76;
+    outline-offset: 2px;
+  }
+}
